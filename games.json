@@ -1,5 +1,5 @@
 {
-    "catalog_version": "0.62",
+    "catalog_version": "0.64",
     "contributors": [
         {
             "name": "ASTeam",
@@ -118,9 +118,36 @@
                 "winmm"
             ],
             "cover_image": "hp1_cover.jpg",
-            "latest_version": "1.9",
-            "recommended_version": "1.9",
+            "latest_version": "1.10",
+            "recommended_version": "1.10",
             "versions": [
+                {
+                    "version": "1.10",
+                    "date": "2026-12-03",
+                    "download_url": "https://github.com/ludvdber/accio-launcher-games/releases/download/hp1-v1.10/hp1.7z",
+                    "size_mb": 466,
+                    "changes": [
+                        "Mode course en bêta (launcher 1.5) : chrono sans les chargements, départ et fin de speedrun.com",
+                        "Sur un écran agrandi à 150 % ou plus dans Windows, le jeu remplit de nouveau tout l'écran",
+                        "Compteur d'images en haut à droite, couleur au choix"
+                    ],
+                    "i18n": {
+                        "en": {
+                            "changes": [
+                                "Race mode, beta (launcher 1.5): load-free timer, speedrun.com start and finish",
+                                "On a screen scaled to 150% or more in Windows, the game fills the whole screen again",
+                                "Frame counter at the top right, colour of your choice"
+                            ]
+                        },
+                        "es": {
+                            "changes": [
+                                "Modo carrera en beta (launcher 1.5): cronómetro sin las cargas, inicio y final de speedrun.com",
+                                "En una pantalla ampliada al 150 % o más en Windows, el juego vuelve a ocupar toda la pantalla",
+                                "Contador de fotogramas arriba a la derecha, color a elegir"
+                            ]
+                        }
+                    }
+                },
                 {
                     "version": "1.9",
                     "date": "2026-11-20",
@@ -607,6 +634,82 @@
                 "height": "WindowedViewportY"
             },
             "controller": "yes",
+            "race": {
+                "fix_min": "2.5.0",
+                "timing": "loadless",
+                "speedrun": "hp1pc",
+                "start": "Au clic qui crée la nouvelle partie : « Oui » pour remplacer une partie, ou un emplacement vide.",
+                "end": "Quand commence la cinématique d'après la victoire sur Voldemort.",
+                "categories": [
+                    {
+                        "id": "Any%",
+                        "rule": "Finir le jeu le plus vite possible, par tous les moyens.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game as fast as possible, by any means."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego lo más rápido posible, por cualquier medio."
+                            }
+                        }
+                    },
+                    {
+                        "id": "100%",
+                        "rule": "Les 25 cartes (dont celle des 250 dragées), les cinq dessins de sorts réussis à leurs quatre niveaux, un score parfait à l'entraînement au balai, et tous les ingrédients, graines de feu et étoiles rapportés.",
+                        "note": "speedrun.com arrête ce temps à la deuxième page du livre de fin, quand Ron donne la carte ; le chrono d'Accio s'arrête plus tôt, à la cinématique d'après Voldemort.",
+                        "i18n": {
+                            "en": {
+                                "rule": "All 25 cards (including the 250-bean one), all five spell drawings passed at all four levels, a perfect score at broom training, and all ingredients, fire seeds and stars turned in.",
+                                "note": "speedrun.com stops this time on the second page of the ending book, when Ron gives the card; Accio's timer stops earlier, at the cutscene after Voldemort."
+                            },
+                            "es": {
+                                "rule": "Los 25 cromos (incluido el de las 250 grageas), los cinco dibujos de hechizos superados en sus cuatro niveles, una puntuación perfecta en el entrenamiento de escoba, y todos los ingredientes, semillas de fuego y estrellas entregados.",
+                                "note": "speedrun.com detiene este tiempo en la segunda página del libro final, cuando Ron da el cromo; el cronómetro de Accio se detiene antes, en la cinemática tras Voldemort."
+                            }
+                        }
+                    },
+                    {
+                        "id": "Glitchless",
+                        "rule": "Finir le jeu sans aucune faille : ni marcher sur un mur ou le traverser, ni super-saut, ni invincibilité, ni rouvrir le jeu en route.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game without any glitch: no wall walks or clips, no superjumps, no invincibility, no reopening the game mid-run."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego sin ningún fallo: ni caminar sobre una pared ni atravesarla, ni supersaltos, ni invencibilidad, ni reabrir el juego a mitad."
+                            }
+                        }
+                    },
+                    {
+                        "id": "All Wizard Cards",
+                        "name": "Toutes les cartes",
+                        "rule": "Finir le jeu avec les 25 cartes de sorciers.",
+                        "note": "speedrun.com arrête ce temps à la deuxième page du livre de fin, quand Ron donne la carte ; le chrono d'Accio s'arrête plus tôt, à la cinématique d'après Voldemort.",
+                        "i18n": {
+                            "en": {
+                                "name": "All Wizard Cards",
+                                "rule": "Finish the game with all 25 Wizard Cards.",
+                                "note": "speedrun.com stops this time on the second page of the ending book, when Ron gives the card; Accio's timer stops earlier, at the cutscene after Voldemort."
+                            },
+                            "es": {
+                                "name": "Todos los cromos",
+                                "rule": "Terminar el juego con los 25 cromos de magos.",
+                                "note": "speedrun.com detiene este tiempo en la segunda página del libro final, cuando Ron da el cromo; el cronómetro de Accio se detiene antes, en la cinemática tras Voldemort."
+                            }
+                        }
+                    }
+                ],
+                "i18n": {
+                    "en": {
+                        "start": "On the click that creates the new game: “Yes” to replace a game, or an empty slot.",
+                        "end": "When the cutscene after defeating Voldemort starts."
+                    },
+                    "es": {
+                        "start": "Al hacer clic para crear la partida nueva: «Sí» para reemplazar una partida, o una ranura vacía.",
+                        "end": "Cuando empieza la cinemática tras vencer a Voldemort."
+                    }
+                }
+            },
             "fix_settings": [
                 "son_arriere_plan",
                 "plein_ecran",
@@ -614,7 +717,9 @@
                 "degats_recus",
                 "degats_infliges",
                 "compteur_fps",
-                "panneau_perfs"
+                "panneau_perfs",
+                "coin_compteur",
+                "couleur_compteur"
             ]
         },
         {
@@ -653,9 +758,36 @@
                 "winmm"
             ],
             "cover_image": "hp2_cover.jpg",
-            "latest_version": "1.8",
-            "recommended_version": "1.8",
+            "latest_version": "1.9",
+            "recommended_version": "1.9",
             "versions": [
+                {
+                    "version": "1.9",
+                    "date": "2026-12-03",
+                    "download_url": "https://github.com/ludvdber/accio-launcher-games/releases/download/hp2-v1.9/hp2.7z",
+                    "size_mb": 664,
+                    "changes": [
+                        "Mode course en bêta (launcher 1.5) : chrono sans les chargements, départ et fin de speedrun.com",
+                        "Sur un écran agrandi à 150 % ou plus dans Windows, le jeu remplit de nouveau tout l'écran",
+                        "Compteur d'images en haut à droite, couleur au choix"
+                    ],
+                    "i18n": {
+                        "en": {
+                            "changes": [
+                                "Race mode, beta (launcher 1.5): load-free timer, speedrun.com start and finish",
+                                "On a screen scaled to 150% or more in Windows, the game fills the whole screen again",
+                                "Frame counter at the top right, colour of your choice"
+                            ]
+                        },
+                        "es": {
+                            "changes": [
+                                "Modo carrera en beta (launcher 1.5): cronómetro sin las cargas, inicio y final de speedrun.com",
+                                "En una pantalla ampliada al 150 % o más en Windows, el juego vuelve a ocupar toda la pantalla",
+                                "Contador de fotogramas arriba a la derecha, color a elegir"
+                            ]
+                        }
+                    }
+                },
                 {
                     "version": "1.8",
                     "date": "2026-11-20",
@@ -1180,6 +1312,91 @@
             },
             "controller": "partial",
             "controller_note": "Le jeu se joue à la manette, mais sa fenêtre de démarrage (avant la partie) se passe à la souris.",
+            "race": {
+                "fix_min": "2.5.0",
+                "timing": "loadless",
+                "speedrun": "hp2pc",
+                "start": "Le launcher ouvre une nouvelle partie à Privet Drive : le chrono part quand elle se charge.",
+                "end": "Au chargement de la cérémonie de la Coupe des Quatre Maisons, après le Basilic.",
+                "categories": [
+                    {
+                        "id": "Any%",
+                        "rule": "Finir le jeu le plus vite possible, sans triche.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game as fast as possible, without cheats."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego lo más rápido posible, sin trampas."
+                            }
+                        }
+                    },
+                    {
+                        "id": "100%",
+                        "rule": "Les 101 cartes, tous les secrets (Poudlard de jour et de nuit), tous les duels et les 6 matchs de Quidditch gagnés (un nul compte), toutes les améliorations de Quidditch, et le temps visé de chaque épreuve de sort battu.",
+                        "i18n": {
+                            "en": {
+                                "rule": "All 101 cards, all secrets (Hogwarts by day and by night), all duels and all 6 Quidditch matches won (a tie counts), all Quidditch upgrades, and every spell challenge's goal time beaten."
+                            },
+                            "es": {
+                                "rule": "Los 101 cromos, todos los secretos (Hogwarts de día y de noche), todos los duelos y los 6 partidos de Quidditch ganados (un empate cuenta), todas las mejoras de Quidditch, y el tiempo objetivo de cada desafío de hechizo superado."
+                            }
+                        }
+                    },
+                    {
+                        "id": "Warpless",
+                        "name": "Sans warp",
+                        "rule": "Comme Any%, sans warp de Quidditch (lancer un match depuis le tableau du menu) ni saut du défi Rictusempra.",
+                        "i18n": {
+                            "en": {
+                                "name": "Warpless",
+                                "rule": "Like Any%, with no Quidditch warp (starting a match from the pause menu scoreboard) and no Rictusempra skip."
+                            },
+                            "es": {
+                                "name": "Sin warp",
+                                "rule": "Como Any%, sin warp de Quidditch (iniciar un partido desde el marcador del menú) ni salto del desafío Rictusempra."
+                            }
+                        }
+                    },
+                    {
+                        "id": "Glitchless",
+                        "rule": "Finir le jeu sans aucune faille : ni warp de Quidditch, ni marcher sur un mur, ni annuler un sort par la pause, ni rouvrir le jeu en route.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game without any glitch: no Quidditch warp, no wall walks, no pausecasting, no reopening the game mid-run."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego sin ningún fallo: ni warp de Quidditch, ni caminar sobre una pared, ni cancelar un hechizo con la pausa, ni reabrir el juego a mitad."
+                            }
+                        }
+                    },
+                    {
+                        "id": "All Wizard Cards",
+                        "name": "Toutes les cartes",
+                        "rule": "Finir le jeu avec les 101 cartes (50 bronze, 40 argent, 11 or), sans en acheter.",
+                        "i18n": {
+                            "en": {
+                                "name": "All Wizard Cards",
+                                "rule": "Finish the game with all 101 cards (50 bronze, 40 silver, 11 gold), without buying any."
+                            },
+                            "es": {
+                                "name": "Todos los cromos",
+                                "rule": "Terminar el juego con los 101 cromos (50 de bronce, 40 de plata, 11 de oro), sin comprar ninguno."
+                            }
+                        }
+                    }
+                ],
+                "i18n": {
+                    "en": {
+                        "start": "The launcher opens a new game at Privet Drive: the timer starts when it loads.",
+                        "end": "When the House Cup ceremony starts loading, after the Basilisk."
+                    },
+                    "es": {
+                        "start": "El launcher abre una partida nueva en Privet Drive: el cronómetro arranca cuando se carga.",
+                        "end": "Cuando empieza a cargarse la ceremonia de la Copa de las Casas, tras el basilisco."
+                    }
+                }
+            },
             "fix_settings": [
                 "son_arriere_plan",
                 "plein_ecran",
@@ -1187,7 +1404,9 @@
                 "degats_recus",
                 "degats_infliges",
                 "compteur_fps",
-                "panneau_perfs"
+                "panneau_perfs",
+                "coin_compteur",
+                "couleur_compteur"
             ]
         },
         {
@@ -1237,8 +1456,8 @@
                 "msvcr70"
             ],
             "cover_image": "hp3_cover.jpg",
-            "latest_version": "1.9",
-            "recommended_version": "1.9",
+            "latest_version": "1.10",
+            "recommended_version": "1.10",
             "fullscreen_size": {
               "file": "%DOCUMENTS%\\Harry Potter et le prisonnier d'Azkaban\\hppoa.ini",
               "section": "WinDrv.WindowsClient",
@@ -1246,6 +1465,30 @@
               "height": "FullscreenViewportY"
             },
             "versions": [
+                {
+                    "version": "1.10",
+                    "date": "2026-12-03",
+                    "download_url": "https://github.com/ludvdber/accio-launcher-games/releases/download/hp3-v1.10/hp3.7z",
+                    "size_mb": 1792,
+                    "changes": [
+                        "Mode course en bêta (launcher 1.5) : chrono sans les chargements, départ et fin de speedrun.com",
+                        "Compteur d'images dans le coin et la couleur de votre choix"
+                    ],
+                    "i18n": {
+                        "en": {
+                            "changes": [
+                                "Race mode, beta (launcher 1.5): load-free timer, speedrun.com start and finish",
+                                "Frame counter in the corner and colour of your choice"
+                            ]
+                        },
+                        "es": {
+                            "changes": [
+                                "Modo carrera en beta (launcher 1.5): cronómetro sin las cargas, inicio y final de speedrun.com",
+                                "Contador de fotogramas en la esquina y el color que prefieras"
+                            ]
+                        }
+                    }
+                },
                 {
                     "version": "1.9",
                     "date": "2026-11-20",
@@ -1952,11 +2195,98 @@
             },
             "display_locked": true,
             "controller": "yes",
+            "race": {
+                "fix_min": "2.5.0",
+                "timing": "loadless",
+                "speedrun": "hp3pc",
+                "start": "Quand la nouvelle partie commence.",
+                "end": "À la première image de la cinématique du train, après le « oui » à Dumbledore.",
+                "categories": [
+                    {
+                        "id": "Any%",
+                        "rule": "Finir le jeu le plus vite possible.",
+                        "note": "HP3 mesure la vitesse du processeur à chaque démarrage, à 0,4 % près : le jeu peut tourner un peu plus vite ou plus lentement d'un démarrage à l'autre (jusqu'à 13 s par heure de course). Accio ne le corrige pas.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game as fast as possible.",
+                                "note": "HP3 measures the processor speed at each start, to within 0.4%: the game can run slightly faster or slower from one start to the next (up to 13 s per hour of run). Accio does not correct it."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego lo más rápido posible.",
+                                "note": "HP3 mide la velocidad del procesador en cada arranque, con un margen del 0,4 %: el juego puede ir un poco más rápido o más lento de un arranque a otro (hasta 13 s por hora de carrera). Accio no lo corrige."
+                            }
+                        }
+                    },
+                    {
+                        "id": "100%",
+                        "rule": "Tous les secrets, les 80 cartes, tous les boucliers des épreuves et des examens, et les 8 mots de passe des tableaux.",
+                        "note": "HP3 mesure la vitesse du processeur à chaque démarrage, à 0,4 % près : le jeu peut tourner un peu plus vite ou plus lentement d'un démarrage à l'autre (jusqu'à 13 s par heure de course). Accio ne le corrige pas.",
+                        "i18n": {
+                            "en": {
+                                "rule": "All secrets, all 80 cards, all challenge and final exam shields, and all 8 portrait passwords.",
+                                "note": "HP3 measures the processor speed at each start, to within 0.4%: the game can run slightly faster or slower from one start to the next (up to 13 s per hour of run). Accio does not correct it."
+                            },
+                            "es": {
+                                "rule": "Todos los secretos, los 80 cromos, todos los escudos de los desafíos y los exámenes, y las 8 contraseñas de los cuadros.",
+                                "note": "HP3 mide la velocidad del procesador en cada arranque, con un margen del 0,4 %: el juego puede ir un poco más rápido o más lento de un arranque a otro (hasta 13 s por hora de carrera). Accio no lo corrige."
+                            }
+                        }
+                    },
+                    {
+                        "id": "All Requirements",
+                        "name": "Toutes les conditions",
+                        "rule": "Sans sauter les conditions : les 5 cartes des 3 mini-jeux, 10 boucliers dans les 3 épreuves de sorts, et les 8 mots de passe des tableaux.",
+                        "note": "speedrun.com arrête ce temps quand on ferme la liste des conditions remplies de Dumbledore ; le chrono d'Accio, à la cinématique du train, avant le générique. HP3 mesure la vitesse du processeur à chaque démarrage, à 0,4 % près : le jeu peut tourner un peu plus vite ou plus lentement d'un démarrage à l'autre (jusqu'à 13 s par heure de course). Accio ne le corrige pas.",
+                        "i18n": {
+                            "en": {
+                                "name": "All Requirements",
+                                "rule": "With no requirements skip: all 5 cards of the 3 minigames, 10 shields in the 3 spell challenges, and all 8 portrait passwords.",
+                                "note": "speedrun.com stops this time when Dumbledore's completed requirements list is closed; Accio's timer, at the cutscene on the train, before the credits. HP3 measures the processor speed at each start, to within 0.4%: the game can run slightly faster or slower from one start to the next (up to 13 s per hour of run). Accio does not correct it."
+                            },
+                            "es": {
+                                "name": "Todos los requisitos",
+                                "rule": "Sin saltar los requisitos: los 5 cromos de los 3 minijuegos, 10 escudos en los 3 desafíos de hechizos, y las 8 contraseñas de los cuadros.",
+                                "note": "speedrun.com detiene este tiempo al cerrar la lista de requisitos cumplidos de Dumbledore; el cronómetro de Accio, en la cinemática del tren, antes de los créditos. HP3 mide la velocidad del procesador en cada arranque, con un margen del 0,4 %: el juego puede ir un poco más rápido o más lento de un arranque a otro (hasta 13 s por hora de carrera). Accio no lo corrige."
+                            }
+                        }
+                    },
+                    {
+                        "id": "All Wizard Cards",
+                        "name": "Toutes les cartes",
+                        "rule": "Finir le jeu avec les 80 cartes de sorciers.",
+                        "note": "HP3 mesure la vitesse du processeur à chaque démarrage, à 0,4 % près : le jeu peut tourner un peu plus vite ou plus lentement d'un démarrage à l'autre (jusqu'à 13 s par heure de course). Accio ne le corrige pas.",
+                        "i18n": {
+                            "en": {
+                                "name": "All Wizard Cards",
+                                "rule": "Finish the game with all 80 Wizard Cards.",
+                                "note": "HP3 measures the processor speed at each start, to within 0.4%: the game can run slightly faster or slower from one start to the next (up to 13 s per hour of run). Accio does not correct it."
+                            },
+                            "es": {
+                                "name": "Todos los cromos",
+                                "rule": "Terminar el juego con los 80 cromos de magos.",
+                                "note": "HP3 mide la velocidad del procesador en cada arranque, con un margen del 0,4 %: el juego puede ir un poco más rápido o más lento de un arranque a otro (hasta 13 s por hora de carrera). Accio no lo corrige."
+                            }
+                        }
+                    }
+                ],
+                "i18n": {
+                    "en": {
+                        "start": "When the new game starts.",
+                        "end": "On the first frame of the cutscene on the train, after saying yes to Dumbledore."
+                    },
+                    "es": {
+                        "start": "Cuando empieza la partida nueva.",
+                        "end": "En el primer fotograma de la cinemática del tren, tras decir que sí a Dumbledore."
+                    }
+                }
+            },
             "fix_settings": [
                 "son_arriere_plan_hp3",
                 "degats_recus",
                 "degats_infliges",
-                "compteur_fps_hp3"
+                "compteur_fps_hp3",
+                "coin_compteur",
+                "couleur_compteur"
             ]
         },
         {
@@ -1983,12 +2313,75 @@
                 "width": "Width",
                 "height": "Height"
             },
+            "race": {
+                "fix_min": "2.5.0",
+                "timing": "real",
+                "speedrun": "hp4",
+                "start": "Quand la nouvelle partie commence : le jeu part sans sauvegarde, un dossier vide lui est donné le temps de la course.",
+                "end": "À la première image de la cinématique d'après la statue, dans le dernier niveau.",
+                "categories": [
+                    {
+                        "id": "Any%",
+                        "rule": "Finir le jeu le plus vite possible.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game as fast as possible."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego lo más rápido posible."
+                            }
+                        }
+                    },
+                    {
+                        "id": "100%",
+                        "rule": "Les 38 boucliers, toutes les cartes de collection achetées, toutes les cartes de quête et de créature, le rang Maître, et l'or aux 5 défis de Maugrey et aux 3 tâches. La vidéo montre l'écran des cartes de créature complet.",
+                        "note": "Le chrono d'Accio s'arrête à la cinématique d'après la statue : tout doit être ramassé avant. speedrun.com permet aussi de finir sur l'écran de maîtrise, au dernier objet ramassé après Voldemort.",
+                        "i18n": {
+                            "en": {
+                                "rule": "All 38 shields, all collector cards bought, all quest and creature cards, Master rank, and gold in Moody's 5 challenges and the 3 tasks. The video shows the completed creature cards screen.",
+                                "note": "Accio's timer stops at the cutscene after the statue: everything must be collected before. speedrun.com also allows ending on the Mastery screen, at the last collectible picked up after Voldemort."
+                            },
+                            "es": {
+                                "rule": "Los 38 escudos, todos los cromos de colección comprados, todos los cromos de misión y de criatura, el rango Maestro, y el oro en los 5 desafíos de Moody y las 3 pruebas. El vídeo muestra la pantalla de cromos de criatura completa.",
+                                "note": "El cronómetro de Accio se detiene en la cinemática tras la estatua: todo debe recogerse antes. speedrun.com también permite terminar en la pantalla de maestría, al último objeto recogido tras Voldemort."
+                            }
+                        }
+                    },
+                    {
+                        "id": "All Shields",
+                        "name": "Tous les boucliers",
+                        "rule": "Finir le jeu avec les 38 boucliers des Trois Sorciers.",
+                        "i18n": {
+                            "en": {
+                                "name": "All Shields",
+                                "rule": "Finish the game with all 38 Triwizard shields."
+                            },
+                            "es": {
+                                "name": "Todos los escudos",
+                                "rule": "Terminar el juego con los 38 escudos de los Tres Magos."
+                            }
+                        }
+                    }
+                ],
+                "i18n": {
+                    "en": {
+                        "start": "When the new game starts: the game starts with no save, it is given an empty folder for the run.",
+                        "end": "On the first frame of the cutscene after the statue, in the last level."
+                    },
+                    "es": {
+                        "start": "Cuando empieza la partida nueva: el juego arranca sin partida guardada, recibe una carpeta vacía durante la carrera.",
+                        "end": "En el primer fotograma de la cinemática tras la estatua, en el último nivel."
+                    }
+                }
+            },
             "fix_settings": [
                 "arriere_plan",
                 "limite_fps",
                 "touches_zqsd",
                 "compteur_fps",
                 "panneau_perfs",
+                "coin_compteur",
+                "couleur_compteur",
                 "surechantillonnage",
                 "lissage",
                 "smaa",
@@ -2005,6 +2398,7 @@
                 "mode_fenetre",
                 "format_image",
                 "champ_vision",
+                "ecran_jeu",
                 "ecran_principal",
                 "premier_plan",
                 "synchro_verticale",
@@ -2048,9 +2442,42 @@
                 "slots": "hp4"
             },
             "cover_image": "hp4_cover.jpg",
-            "latest_version": "1.9",
-            "recommended_version": "1.9",
+            "latest_version": "1.10",
+            "recommended_version": "1.10",
             "versions": [
+                {
+                    "version": "1.10",
+                    "date": "2026-12-03",
+                    "download_url": "https://github.com/ludvdber/accio-launcher-games/releases/download/hp4-v1.10/hp4.7z",
+                    "size_mb": 2598,
+                    "changes": [
+                        "Mode course en bêta (launcher 1.5) : chrono en temps réel, départ et fin de speedrun.com",
+                        "Écran du jeu : choisissez l'écran où il s'ouvre",
+                        "Avec une résolution de rendu élevée, les textures fines scintillent moins",
+                        "En 4K avec une résolution de rendu élevée, une nouvelle partie se charge de nouveau",
+                        "Compteur d'images dans le coin et la couleur de votre choix"
+                    ],
+                    "i18n": {
+                        "en": {
+                            "changes": [
+                                "Race mode, beta (launcher 1.5): real-time timer, speedrun.com start and finish",
+                                "Game screen: choose the screen it opens on",
+                                "With a high render resolution, fine textures shimmer less",
+                                "In 4K with a high render resolution, a new game loads again",
+                                "Frame counter in the corner and colour of your choice"
+                            ]
+                        },
+                        "es": {
+                            "changes": [
+                                "Modo carrera en beta (launcher 1.5): cronómetro en tiempo real, inicio y final de speedrun.com",
+                                "Pantalla del juego: elige la pantalla donde se abre",
+                                "Con una resolución de renderizado alta, las texturas finas parpadean menos",
+                                "En 4K con una resolución de renderizado alta, una partida nueva vuelve a cargar",
+                                "Contador de fotogramas en la esquina y el color que prefieras"
+                            ]
+                        }
+                    }
+                },
                 {
                     "version": "1.9",
                     "date": "2026-11-21",
@@ -2369,12 +2796,60 @@
                     "set": 0
                 }
             },
+            "race": {
+                "fix_min": "2.5.0",
+                "timing": "real",
+                "speedrun": "hp5",
+                "start": "Quand la nouvelle partie commence : le jeu part sans sauvegarde, un dossier vide lui est donné le temps de la course.",
+                "end": "Au début de la cinématique d'après la victoire sur Voldemort.",
+                "categories": [
+                    {
+                        "id": "Any%",
+                        "rule": "Finir le jeu le plus vite possible.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game as fast as possible."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego lo más rápido posible."
+                            }
+                        }
+                    },
+                    {
+                        "id": "100%",
+                        "rule": "Tout ce que compte le 100 % du menu : points de découverte, mini-jeux gagnés, mots de passe, fantômes et créatures, quêtes des professeurs et meilleures notes, objets cachés, Poudlard rangé, puis le jeu fini.",
+                        "note": "speedrun.com arrête ce temps quand le menu montre 100 % ; le chrono d'Accio, à la cinématique d'après Voldemort.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Everything the menu's 100% counts: discovery points, minigames won, passwords, ghosts and creatures, teacher quests and top grades, hidden items, Hogwarts tidied up, then the game beaten.",
+                                "note": "speedrun.com stops this time when the menu shows 100%; Accio's timer, at the cutscene after Voldemort."
+                            },
+                            "es": {
+                                "rule": "Todo lo que cuenta el 100 % del menú: puntos de descubrimiento, minijuegos ganados, contraseñas, fantasmas y criaturas, misiones de los profesores y mejores notas, objetos ocultos, Hogwarts ordenado, y luego el juego terminado.",
+                                "note": "speedrun.com detiene este tiempo cuando el menú muestra el 100 %; el cronómetro de Accio, en la cinemática tras Voldemort."
+                            }
+                        }
+                    }
+                ],
+                "i18n": {
+                    "en": {
+                        "start": "When the new game starts: the game starts with no save, it is given an empty folder for the run.",
+                        "end": "At the start of the cutscene after defeating Voldemort."
+                    },
+                    "es": {
+                        "start": "Cuando empieza la partida nueva: el juego arranca sin partida guardada, recibe una carpeta vacía durante la carrera.",
+                        "end": "Al empezar la cinemática tras vencer a Voldemort."
+                    }
+                }
+            },
             "fix_settings": [
                 "arriere_plan",
                 "limite_fps",
                 "surechantillonnage",
                 "compteur_fps",
                 "panneau_perfs",
+                "coin_compteur",
+                "couleur_compteur",
                 "lissage",
                 "smaa",
                 "filtrage",
@@ -2389,6 +2864,7 @@
                 "mode_fenetre",
                 "format_image",
                 "champ_vision",
+                "ecran_jeu",
                 "ecran_principal",
                 "premier_plan",
                 "synchro_verticale",
@@ -2428,9 +2904,46 @@
                 "xinput1_3"
             ],
             "cover_image": "hp5_cover.jpg",
-            "latest_version": "1.10",
-            "recommended_version": "1.10",
+            "latest_version": "1.11",
+            "recommended_version": "1.11",
             "versions": [
+                {
+                    "version": "1.11",
+                    "date": "2026-12-03",
+                    "download_url": null,
+                    "download_parts": [
+                        "https://github.com/ludvdber/accio-launcher-games/releases/download/hp5-v1.11/hp5.7z.001",
+                        "https://github.com/ludvdber/accio-launcher-games/releases/download/hp5-v1.11/hp5.7z.002"
+                    ],
+                    "size_mb": 5909,
+                    "changes": [
+                        "Mode course en bêta (launcher 1.5) : chrono en temps réel, départ et fin de speedrun.com",
+                        "Écran du jeu : choisissez l'écran où il s'ouvre",
+                        "Avec une résolution de rendu élevée, les textures fines scintillent moins",
+                        "Les sorts de combat partent de nouveau droit vers leur cible",
+                        "Compteur d'images dans le coin et la couleur de votre choix"
+                    ],
+                    "i18n": {
+                        "en": {
+                            "changes": [
+                                "Race mode, beta (launcher 1.5): real-time timer, speedrun.com start and finish",
+                                "Game screen: choose the screen it opens on",
+                                "With a high render resolution, fine textures shimmer less",
+                                "Combat spells fly straight at their target again",
+                                "Frame counter in the corner and colour of your choice"
+                            ]
+                        },
+                        "es": {
+                            "changes": [
+                                "Modo carrera en beta (launcher 1.5): cronómetro en tiempo real, inicio y final de speedrun.com",
+                                "Pantalla del juego: elige la pantalla donde se abre",
+                                "Con una resolución de renderizado alta, las texturas finas parpadean menos",
+                                "Los hechizos de combate vuelven a ir directos a su objetivo",
+                                "Contador de fotogramas en la esquina y el color que prefieras"
+                            ]
+                        }
+                    }
+                },
                 {
                     "version": "1.10",
                     "date": "2026-11-21",
@@ -2840,6 +3353,67 @@
                     "set": 0
                 }
             },
+            "race": {
+                "fix_min": "2.5.0",
+                "timing": "real",
+                "speedrun": "hp6",
+                "start": "Quand la nouvelle partie commence : le jeu part sans sauvegarde, un dossier vide lui est donné le temps de la course.",
+                "end": "Au début du film d'après la victoire sur Bellatrix.",
+                "categories": [
+                    {
+                        "id": "Any%",
+                        "rule": "Finir le jeu le plus vite possible.",
+                        "i18n": {
+                            "en": {
+                                "rule": "Finish the game as fast as possible."
+                            },
+                            "es": {
+                                "rule": "Terminar el juego lo más rápido posible."
+                            }
+                        }
+                    },
+                    {
+                        "id": "100%",
+                        "rule": "Les 150 blasons, et tous les badges d'argent et d'or au Quidditch, en duel et en potions.",
+                        "note": "Le chrono d'Accio s'arrête au film d'après Bellatrix : tout doit être ramassé avant. speedrun.com permet aussi de finir sur le dernier blason ou badge.",
+                        "i18n": {
+                            "en": {
+                                "rule": "All 150 crests, and all silver and gold badges in Quidditch, duelling and potion making.",
+                                "note": "Accio's timer stops at the cutscene after Bellatrix: everything must be collected before. speedrun.com also allows ending on the last crest or badge."
+                            },
+                            "es": {
+                                "rule": "Los 150 blasones, y todas las insignias de plata y oro en Quidditch, duelos y pociones.",
+                                "note": "El cronómetro de Accio se detiene en la cinemática tras Bellatrix: todo debe recogerse antes. speedrun.com también permite terminar en el último blasón o insignia."
+                            }
+                        }
+                    },
+                    {
+                        "id": "All Crests",
+                        "name": "Tous les blasons",
+                        "rule": "Finir le jeu avec les 150 blasons.",
+                        "i18n": {
+                            "en": {
+                                "name": "All Crests",
+                                "rule": "Finish the game with all 150 crests."
+                            },
+                            "es": {
+                                "name": "Todos los blasones",
+                                "rule": "Terminar el juego con los 150 blasones."
+                            }
+                        }
+                    }
+                ],
+                "i18n": {
+                    "en": {
+                        "start": "When the new game starts: the game starts with no save, it is given an empty folder for the run.",
+                        "end": "At the start of the cutscene after defeating Bellatrix."
+                    },
+                    "es": {
+                        "start": "Cuando empieza la partida nueva: el juego arranca sin partida guardada, recibe una carpeta vacía durante la carrera.",
+                        "end": "Al empezar la cinemática tras vencer a Bellatrix."
+                    }
+                }
+            },
             "fix_settings": [
                 "arriere_plan",
                 "limite_fps",
@@ -2847,6 +3421,8 @@
                 "langue_menu",
                 "compteur_fps",
                 "panneau_perfs",
+                "coin_compteur",
+                "couleur_compteur",
                 "surechantillonnage",
                 "lissage",
                 "smaa",
@@ -2864,6 +3440,7 @@
                 "mode_fenetre",
                 "format_image",
                 "champ_vision",
+                "ecran_jeu",
                 "ecran_principal",
                 "premier_plan",
                 "synchro_verticale",
@@ -2911,9 +3488,46 @@
                 "xinput1_3"
             ],
             "cover_image": "hp6_cover.jpg",
-            "latest_version": "1.7",
-            "recommended_version": "1.7",
+            "latest_version": "1.8",
+            "recommended_version": "1.8",
             "versions": [
+                {
+                    "version": "1.8",
+                    "date": "2026-12-03",
+                    "download_url": null,
+                    "download_parts": [
+                        "https://github.com/ludvdber/accio-launcher-games/releases/download/hp6-v1.8/hp6.7z.001",
+                        "https://github.com/ludvdber/accio-launcher-games/releases/download/hp6-v1.8/hp6.7z.002"
+                    ],
+                    "size_mb": 4417,
+                    "changes": [
+                        "Mode course en bêta (launcher 1.5) : chrono en temps réel, départ et fin de speedrun.com",
+                        "Écran du jeu : choisissez l'écran où il s'ouvre",
+                        "Avec une résolution de rendu élevée, les textures fines scintillent moins",
+                        "Caméra libre : Harry n'est plus posé derrière un mur, dans le vide",
+                        "Compteur d'images dans le coin et la couleur de votre choix"
+                    ],
+                    "i18n": {
+                        "en": {
+                            "changes": [
+                                "Race mode, beta (launcher 1.5): real-time timer, speedrun.com start and finish",
+                                "Game screen: choose the screen it opens on",
+                                "With a high render resolution, fine textures shimmer less",
+                                "Free camera: Harry is no longer put behind a wall, in the void",
+                                "Frame counter in the corner and colour of your choice"
+                            ]
+                        },
+                        "es": {
+                            "changes": [
+                                "Modo carrera en beta (launcher 1.5): cronómetro en tiempo real, inicio y final de speedrun.com",
+                                "Pantalla del juego: elige la pantalla donde se abre",
+                                "Con una resolución de renderizado alta, las texturas finas parpadean menos",
+                                "Cámara libre: Harry ya no se coloca detrás de un muro, en el vacío",
+                                "Contador de fotogramas en la esquina y el color que prefieras"
+                            ]
+                        }
+                    }
+                },
                 {
                     "version": "1.7",
                     "date": "2026-11-21",
@@ -3218,7 +3832,10 @@
                 "synchro_verticale",
                 "compteur_fps",
                 "panneau_perfs",
+                "coin_compteur",
+                "couleur_compteur",
                 "mode_fenetre",
+                "ecran_jeu",
                 "ecran_principal",
                 "premier_plan",
                 "manette_playstation",
@@ -3492,7 +4109,10 @@
                 "synchro_verticale",
                 "compteur_fps",
                 "panneau_perfs",
+                "coin_compteur",
+                "couleur_compteur",
                 "mode_fenetre",
+                "ecran_jeu",
                 "ecran_principal",
                 "premier_plan",
                 "manette_playstation",
