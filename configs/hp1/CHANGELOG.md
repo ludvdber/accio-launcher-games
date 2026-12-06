@@ -3,7 +3,7 @@
 ## v1.0 — 2026-03-06
 
 ### Renderer
-- Renderer Kentie D3D11 (`d3d11drv.dll`) intégré — remplace DGVoodoo (incompatible avec HP1)
+- Renderer Kentie D3D11 (`d3d11drv.dll`) intégré — remplace l'ancienne couche graphique (incompatible avec HP1)
 - Antialiasing 4x, filtrage anisotrope 16x
 - Bump mapping, Parallax Occlusion Mapping
 - HDR avec tonemapping filmic

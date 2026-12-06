@@ -2,7 +2,7 @@
 
 ## v1.1 (2025-03-06)
 
-### DGVoodoo 2.8.1 → 2.86.5
+### Réglages graphiques : 2.8.1 → 2.86.5
 - Mise à jour majeure du wrapper graphique
 - Anti-aliasing 4x (lissage des bords)
 - Filtrage anisotrope 8x (textures plus nettes en angle)
@@ -11,8 +11,8 @@
 - VSync activé (suppression des déchirures d'image)
 - Upscaling Lanczos-2 (meilleure qualité de mise à l'échelle)
 - Accès mémoire vidéo rapide (FastVideoMemoryAccess)
-- Cap 60 FPS intégré via DGVoodoo (stabilité du gameplay, corrige le bug de l'Imp gelé)
-- Watermark DGVoodoo désactivé
+- Cap 60 FPS intégré aux réglages graphiques (stabilité du gameplay, corrige le bug de l'Imp gelé)
+- Filigrane désactivé
 - Mode fenêtré étiré avec ratio préservé (stretched_ar)
 
 ### Widescreen 16:9
@@ -40,6 +40,6 @@
 
 ### Version initiale
 - Version originale du jeu (source Abandonware France)
-- DGVoodoo 2.8.1 intégré (config par défaut)
+- Réglages graphiques 2.8.1 intégrés (config par défaut)
 - Paramètres graphiques par défaut
 - Résolution 4:3 (1280x960)

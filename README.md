@@ -39,7 +39,7 @@ launcher soit publiée**. C'est le principe : le catalogue vit sa propre vie.
 | # | Jeu | ID | Année | Release | Téléchargement | Installé | État |
 |:-:|-----|:--:|:-----:|:-------:|:--------------:|:--------:|:----:|
 | I | Harry Potter à l'École des Sorciers | `hp1` | 2001 | `hp1-v1.10` | 274 Mo | 466 Mo | ✅ En ligne |
-| II | Harry Potter et la Chambre des Secrets | `hp2` | 2002 | `hp2-v1.9` | 403 Mo | 664 Mo | ✅ En ligne |
+| II | Harry Potter et la Chambre des Secrets | `hp2` | 2002 | `hp2-v1.10` | 403 Mo | 664 Mo | ✅ En ligne |
 | III | Harry Potter et le Prisonnier d'Azkaban | `hp3` | 2004 | `hp3-v1.10` | 977 Mo | 1,8 Go | ✅ En ligne |
 | IV | Harry Potter et la Coupe de Feu | `hp4` | 2005 | `hp4-v1.10` | 1,1 Go | 2,5 Go | ✅ En ligne |
 | V | Harry Potter et l'Ordre du Phénix | `hp5` | 2007 | `hp5-v1.11` | 3,3 Go | 5,8 Go | ✅ En ligne |
@@ -47,7 +47,7 @@ launcher soit publiée**. C'est le principe : le catalogue vit sa propre vie.
 | VII | Reliques de la Mort — Partie 1 | `hp7a` | 2010 | `hp7-v1.3` | 6,6 Go | 6,9 Go | ✅ En ligne |
 | VIII | Reliques de la Mort — Partie 2 | `hp7b` | 2011 | `hp8-v1.3` | 7,3 Go | 7,5 Go | ✅ En ligne |
 
-> **Release** est la version recommandée (catalogue 0.64, relevé le 2026-12-03).
+> **Release** est la version recommandée (catalogue 0.65, relevé le 2026-12-03).
 > **Téléchargement** est le poids réel des pièces jointes, relevé sur l'API GitHub.
 > **Installé** est le `size_mb` déclaré dans le catalogue. Ne confondez jamais les
 > deux : le launcher exige la somme des deux pendant l'installation, l'archive et
@@ -110,7 +110,7 @@ accio-launcher-games/
 │   └── hp3/  (réglages graphiques d'origine et de la v1.0, CHANGELOG.md)
 └── Releases (onglet GitHub)          ← 73 releases : une par version, plus les bandes-annonces
     ├── hp1-v1.0 … v1.10   → hp1.7z
-    ├── hp2-v1.0 … v1.9    → hp2.7z
+    ├── hp2-v1.0 … v1.10   → hp2.7z
     ├── hp3-v1.0 … v1.10   → hp3.7z
     ├── hp4-v1.0 … v1.10   → hp4.7z
     ├── hp5-v1.0 … v1.11   → hp5.7z.001 … .002   (multi-volumes)
