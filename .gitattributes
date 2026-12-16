@@ -1,0 +1,2 @@
+# Les tables d'import restent octet pour octet : le catalogue épingle leur SHA-256.
+tables/*.json -text

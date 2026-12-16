@@ -22,6 +22,7 @@ défaut. Aucune dépendance hors de la bibliothèque standard.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -194,11 +195,42 @@ def _taille(url: str) -> int | None:
         return int(longueur) if reponse.status == 200 and longueur and longueur.isdigit() else None
 
 
+# Les tables sont servies par CE dépôt : avant la fusion, leur adresse sur main répond 404. Le fichier extrait fait foi.
+TABLES_D_ICI = "https://raw.githubusercontent.com/ludvdber/accio-launcher-games/main/tables/"
+
+
+def _paquets_des_tables(brut: dict, racine: Path) -> list[tuple[str, str, int]]:
+    """(adresse, endroit, taille exacte) de chaque volume cité ; l'empreinte de chaque table est contrôlée au passage."""
+    volumes: list[tuple[str, str, int]] = []
+    for jeu in brut.get("games", []):
+        bloc = jeu.get("import") if isinstance(jeu, dict) else None
+        if not isinstance(bloc, dict) or not str(bloc.get("table", "")).startswith(TABLES_D_ICI):
+            continue
+        nom = bloc["table"].removeprefix(TABLES_D_ICI)
+        fichier = racine / "tables" / nom
+        if "/" in nom or not fichier.is_file():
+            erreur(f"{jeu.get('id')} : tables/{nom} absente du dépôt")
+            continue
+        octets = fichier.read_bytes()
+        if hashlib.sha256(octets).hexdigest() != bloc.get("table_sha256"):
+            erreur(f"{jeu.get('id')} : tables/{nom} n'a pas l'empreinte écrite dans games.json, le launcher la refuserait")
+            continue
+        archive = json.loads(octets).get("archives", {}).get(bloc.get("cible"))
+        if archive is None:
+            erreur(f"{jeu.get('id')} : tables/{nom} ne contient pas {bloc.get('cible')}")
+            continue
+        for paquet in archive.get("paquets", []):
+            volumes += [(v["url"], f"tables/{nom} {paquet['nom']}", v["taille"]) for v in paquet["parts"]]
+    return volumes
+
+
 def verifier_liens(chemin: Path) -> None:
     _, brut = lire(chemin)
     tailles: dict[str, int | None] = {}
     vus: set[str] = set()
-    for url, ou in _adresses(brut):
+    volumes = _paquets_des_tables(brut, chemin.resolve().parent)
+    adresses = [a for a in _adresses(brut) if not a[0].startswith(TABLES_D_ICI)]
+    for url, ou in adresses + [(url, ou) for url, ou, _ in volumes]:
         if url in vus:
             continue
         vus.add(url)
@@ -211,6 +243,10 @@ def verifier_liens(chemin: Path) -> None:
             erreur(f"{ou} : {url} répond {exc.code}")
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             erreur(f"{ou} : {url} injoignable ({exc})")
+
+    for url, ou, taille in volumes:
+        if tailles.get(url) not in (None, taille):
+            erreur(f"{ou} : {url} fait {tailles[url]} octets, la table en annonce {taille}")
 
     # Plafond du téléchargeur : une taille déclarée trop basse fait AVORTER un téléchargement sain.
     for tid, t in (brut.get("trailers") or {}).items():
