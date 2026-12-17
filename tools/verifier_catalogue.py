@@ -136,6 +136,10 @@ def verifier_catalogue(chemin: Path, launcher: Path, precedent: Path | None) -> 
         for champ in ("latest_version", "recommended_version"):
             if jeu.get(champ) and jeu[champ] not in numeros:
                 erreur(f"{jeu.get('id')} : {champ} = {jeu[champ]}, absente de ses versions {numeros}")
+        visee = (jeu.get("import") or {}).get("version")
+        if visee and not any(v.get("version") == visee and v.get("changes") for v in jeu.get("versions", [])
+                             if isinstance(v, dict)):
+            erreur(f"{jeu.get('id')} : la mise à jour {visee} n'a pas de nouveautés dans ses versions (« changes »)")
         for doublon in sorted({n for n in numeros if numeros.count(n) > 1}):
             erreur(f"{jeu.get('id')} : version {doublon} déclarée deux fois")
     for tid in (brut.get("trailers") or {}):
