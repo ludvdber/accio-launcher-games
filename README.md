@@ -4,7 +4,7 @@
 
 ### Archives et configurations des jeux Harry Potter PC
 
-[![Jeux disponibles](https://img.shields.io/badge/jeux_disponibles-8%2F8-d6a72c?style=for-the-badge&labelColor=0d0d1a)]()
+[![Jeux disponibles](https://img.shields.io/badge/jeux_disponibles-9%2F9-d6a72c?style=for-the-badge&labelColor=0d0d1a)]()
 [![Catalogue](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fludvdber%2Faccio-launcher-games%2Fmain%2Fgames.json&query=%24.catalog_version&label=catalog_version&color=27ae60&style=for-the-badge&labelColor=0d0d1a)](games.json)
 [![Langues](https://img.shields.io/badge/langues-FR%20·%20EN%20·%20ES-9b59b6?style=for-the-badge&labelColor=0d0d1a)]()
 [![Launcher](https://img.shields.io/badge/launcher-AccioLauncher-3776ab?style=for-the-badge&labelColor=0d0d1a)](https://github.com/ludvdber/AccioLauncher)
@@ -41,13 +41,15 @@ launcher soit publiée**. C'est le principe : le catalogue vit sa propre vie.
 | I | Harry Potter à l'École des Sorciers | `hp1` | 2001 | `hp1-v1.10` | 274 Mo | 466 Mo | ✅ En ligne |
 | II | Harry Potter et la Chambre des Secrets | `hp2` | 2002 | `hp2-v1.10` | 403 Mo | 664 Mo | ✅ En ligne |
 | III | Harry Potter et le Prisonnier d'Azkaban | `hp3` | 2004 | `hp3-v1.10` | 977 Mo | 1,8 Go | ✅ En ligne |
-| IV | Harry Potter et la Coupe de Feu | `hp4` | 2005 | `hp4-v1.10` | 1,1 Go | 2,5 Go | ✅ En ligne |
-| V | Harry Potter et l'Ordre du Phénix | `hp5` | 2007 | `hp5-v1.11` | 3,3 Go | 5,8 Go | ✅ En ligne |
-| VI | Harry Potter et le Prince de Sang-Mêlé | `hp6` | 2009 | `hp6-v1.8` | 2,0 Go | 4,3 Go | ✅ En ligne |
-| VII | Reliques de la Mort — Partie 1 | `hp7a` | 2010 | `hp7-v1.3` | 6,6 Go | 6,9 Go | ✅ En ligne |
-| VIII | Reliques de la Mort — Partie 2 | `hp7b` | 2011 | `hp8-v1.3` | 7,3 Go | 7,5 Go | ✅ En ligne |
+| IV | Harry Potter et la Coupe de Feu | `hp4` | 2005 | `hp4-v1.11` | 1,1 Go | 2,5 Go | ✅ En ligne |
+| V | Harry Potter et l'Ordre du Phénix | `hp5` | 2007 | `hp5-v1.12` | 3,3 Go | 5,8 Go | ✅ En ligne |
+| VI | Harry Potter et le Prince de Sang-Mêlé | `hp6` | 2009 | `hp6-v1.9` | 2,0 Go | 4,3 Go | ✅ En ligne |
+| VII | Reliques de la Mort — Partie 1 | `hp7a` | 2010 | `hp7-v1.4` | 6,6 Go | 6,9 Go | ✅ En ligne |
+| VIII | Reliques de la Mort — Partie 2 | `hp7b` | 2011 | `hp8-v1.4` | 7,3 Go | 7,5 Go | ✅ En ligne |
+| — | Harry Potter : Coupe du Monde de Quidditch | `qwc` | 2003 | `qwc-v1.0` | 861 Mo | 861 Mo | ✅ En ligne |
 
-> **Release** est la version recommandée (catalogue 0.65, relevé le 2026-12-03).
+> **Release** est la version recommandée (catalogue 0.76, relevé le 2026-12-19). Les
+> correctifs plus récents arrivent aussi par paquets, sans nouvelle archive.
 > **Téléchargement** est le poids réel des pièces jointes, relevé sur l'API GitHub.
 > **Installé** est le `size_mb` déclaré dans le catalogue. Ne confondez jamais les
 > deux : le launcher exige la somme des deux pendant l'installation, l'archive et
@@ -58,8 +60,9 @@ launcher soit publiée**. C'est le principe : le catalogue vit sa propre vie.
 > même réponse que les compteurs et les empreintes.
 
 **Le catalogue est complet depuis la v0.18** : les huit jeux de la saga sont
-téléchargeables, et les 72 versions publiées portent toutes une empreinte
-SHA-256 fournie par GitHub (114 fichiers, plus les 8 bandes-annonces, relevé le 2026-12-03).
+téléchargeables, et la *Coupe du Monde de Quidditch* les a rejoints en v0.72. Les
+79 versions publiées ici portent toutes une empreinte SHA-256 fournie par GitHub
+(129 fichiers, plus les 8 bandes-annonces, relevé le 2026-12-19).
 
 Le mécanisme d'annonce reste disponible pour la suite : un jeu dont les `versions`
 ont `download_url` et `download_parts` à `null` s'affiche dans le launcher en
@@ -107,16 +110,18 @@ accio-launcher-games/
 ├── configs/                ← Historique des configs par jeu
 │   ├── hp1/  (HP.ini, User.ini, CHANGELOG.md)
 │   ├── hp2/  (Game.ini, User.ini, CHANGELOG.md)
-│   └── hp3/  (réglages graphiques d'origine et de la v1.0, CHANGELOG.md)
-└── Releases (onglet GitHub)          ← 73 releases : une par version, plus les bandes-annonces
+│   ├── hp3/  (réglages graphiques d'origine et de la v1.0, CHANGELOG.md)
+│   └── hp4/ … hp7b/  (d3d9.ini du correctif, CHANGELOG.md)
+└── Releases (onglet GitHub)          ← 80 releases : une par version, plus les bandes-annonces
     ├── hp1-v1.0 … v1.10   → hp1.7z
     ├── hp2-v1.0 … v1.10   → hp2.7z
     ├── hp3-v1.0 … v1.10   → hp3.7z
-    ├── hp4-v1.0 … v1.10   → hp4.7z
-    ├── hp5-v1.0 … v1.11   → hp5.7z.001 … .002   (multi-volumes)
-    ├── hp6-v1.0 … v1.8    → hp6.7z.001 … .002
-    ├── hp7-v1.0 … v1.3    → hp7.7z.001 … .003, .004 depuis la v1.3   (hp7a)
-    ├── hp8-v1.0 … v1.3    → hp8.7z.001 … .004   (hp7b)
+    ├── hp4-v1.0 … v1.11   → hp4.7z
+    ├── hp5-v1.0 … v1.12   → hp5.7z.001 … .002   (multi-volumes)
+    ├── hp6-v1.0 … v1.9    → hp6.7z.001 … .002
+    ├── hp7-v1.0 … v1.4    → hp7.7z.001 … .003, .004 depuis la v1.3   (hp7a)
+    ├── hp8-v1.0 … v1.4    → hp8.7z.001 … .004   (hp7b)
+    ├── qwc-v1.0           → qwc.7z   (Coupe du Monde de Quidditch)
     └── trailers-v1        → hp1_video.mp4 … hp7b_video.mp4   (bandes-annonces)
 ```
 
