@@ -2,19 +2,18 @@
 
 # ⚡ Accio Launcher — Catalogue de Jeux
 
-### Archives et configurations des jeux Harry Potter PC
+### Catalogue et réglages d'Accio Launcher
 
 [![Jeux disponibles](https://img.shields.io/badge/jeux_disponibles-9%2F9-d6a72c?style=for-the-badge&labelColor=0d0d1a)]()
 [![Catalogue](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fludvdber%2Faccio-launcher-games%2Fmain%2Fgames.json&query=%24.catalog_version&label=catalog_version&color=27ae60&style=for-the-badge&labelColor=0d0d1a)](games.json)
 [![Langues](https://img.shields.io/badge/langues-FR%20·%20EN%20·%20ES-9b59b6?style=for-the-badge&labelColor=0d0d1a)]()
 [![Launcher](https://img.shields.io/badge/launcher-AccioLauncher-3776ab?style=for-the-badge&labelColor=0d0d1a)](https://github.com/ludvdber/AccioLauncher)
 
-*Ce repo contient le catalogue et les archives des jeux utilisés par [Accio Launcher](https://github.com/ludvdber/AccioLauncher).*
+*Ce dépôt contient le catalogue lu par [Accio Launcher](https://github.com/ludvdber/AccioLauncher).*
 
-**Il faut posséder les jeux.** Ces archives remplacent des supports d'origine abîmés, perdus
-ou illisibles sur un PC récent : elles sont destinées aux personnes qui possèdent une copie
-originale de chaque jeu (CD, DVD ou achat numérique).
-*You must own the games: these archives are meant for owners of an original copy.*
+**Il faut posséder les jeux.** Accio part de votre copie légale de chaque jeu : ce projet ne distribue aucun
+jeu.
+*You must own the games: Accio starts from your own legal copy, and this project does not distribute any games.*
 
 </div>
 
@@ -24,8 +23,8 @@ originale de chaque jeu (CD, DVD ou achat numérique).
 
 Ce repo sert de **source de données** pour Accio Launcher :
 
-- **`games.json`** — Le catalogue maître que le launcher télécharge au démarrage pour connaître les jeux disponibles, leurs versions et les URLs de téléchargement
-- **Releases** — Les archives `.7z` des jeux sont hébergées en pièces jointes des releases GitHub
+- **`games.json`** — Le catalogue maître que le launcher télécharge au démarrage pour connaître les jeux pris en charge et leurs versions
+- **`tables/`** — Les empreintes qui permettent de reconnaître votre copie et de savoir ce qu'il faut corriger
 - **`configs/`** — Historique des fichiers .ini et des réglages graphiques par jeu
 
 Le launcher vérifie automatiquement ce repo au démarrage. Quand une mise à jour est
@@ -36,68 +35,19 @@ launcher soit publiée**. C'est le principe : le catalogue vit sa propre vie.
 
 ## 🎮 État du catalogue
 
-| # | Jeu | ID | Année | Release | Téléchargement | Installé | État |
-|:-:|-----|:--:|:-----:|:-------:|:--------------:|:--------:|:----:|
-| I | Harry Potter à l'École des Sorciers | `hp1` | 2001 | `hp1-v1.10` | 274 Mo | 466 Mo | ✅ En ligne |
-| II | Harry Potter et la Chambre des Secrets | `hp2` | 2002 | `hp2-v1.10` | 403 Mo | 664 Mo | ✅ En ligne |
-| III | Harry Potter et le Prisonnier d'Azkaban | `hp3` | 2004 | `hp3-v1.10` | 977 Mo | 1,8 Go | ✅ En ligne |
-| IV | Harry Potter et la Coupe de Feu | `hp4` | 2005 | `hp4-v1.11` | 1,1 Go | 2,5 Go | ✅ En ligne |
-| V | Harry Potter et l'Ordre du Phénix | `hp5` | 2007 | `hp5-v1.12` | 3,3 Go | 5,8 Go | ✅ En ligne |
-| VI | Harry Potter et le Prince de Sang-Mêlé | `hp6` | 2009 | `hp6-v1.9` | 2,0 Go | 4,3 Go | ✅ En ligne |
-| VII | Reliques de la Mort — Partie 1 | `hp7a` | 2010 | `hp7-v1.4` | 6,6 Go | 6,9 Go | ✅ En ligne |
-| VIII | Reliques de la Mort — Partie 2 | `hp7b` | 2011 | `hp8-v1.4` | 7,3 Go | 7,5 Go | ✅ En ligne |
-| — | Harry Potter : Coupe du Monde de Quidditch | `qwc` | 2003 | `qwc-v1.0` | 861 Mo | 861 Mo | ✅ En ligne |
+| # | Jeu | ID | Année | Installé |
+|:-:|-----|:--:|:-----:|:--------:|
+| I | Harry Potter à l'École des Sorciers | `hp1` | 2001 | 466 Mo |
+| II | Harry Potter et la Chambre des Secrets | `hp2` | 2002 | 664 Mo |
+| III | Harry Potter et le Prisonnier d'Azkaban | `hp3` | 2004 | 1,8 Go |
+| IV | Harry Potter et la Coupe de Feu | `hp4` | 2005 | 2,5 Go |
+| V | Harry Potter et l'Ordre du Phénix | `hp5` | 2007 | 5,8 Go |
+| VI | Harry Potter et le Prince de Sang-Mêlé | `hp6` | 2009 | 4,3 Go |
+| VII | Reliques de la Mort — Partie 1 | `hp7a` | 2010 | 6,9 Go |
+| VIII | Reliques de la Mort — Partie 2 | `hp7b` | 2011 | 7,5 Go |
+| — | Harry Potter : Coupe du Monde de Quidditch | `qwc` | 2003 | 861 Mo |
 
-> **Release** est la version recommandée (catalogue 0.76, relevé le 2026-12-19). Les
-> correctifs plus récents arrivent aussi par paquets, sans nouvelle archive.
-> **Téléchargement** est le poids réel des pièces jointes, relevé sur l'API GitHub.
-> **Installé** est le `size_mb` déclaré dans le catalogue. Ne confondez jamais les
-> deux : le launcher exige la somme des deux pendant l'installation, l'archive et
-> les fichiers extraits cohabitant jusqu'au nettoyage final.
-
-> ⚠️ **`size_mb` est la taille INSTALLÉE**, pas celle de l'archive. Le poids du
-> téléchargement n'a pas à être saisi : le launcher le lit sur GitHub, dans la
-> même réponse que les compteurs et les empreintes.
-
-**Le catalogue est complet depuis la v0.18** : les huit jeux de la saga sont
-téléchargeables, et la *Coupe du Monde de Quidditch* les a rejoints en v0.72. Les
-79 versions publiées ici portent toutes une empreinte SHA-256 fournie par GitHub
-(129 fichiers, plus les 8 bandes-annonces, relevé le 2026-12-19).
-
-Le mécanisme d'annonce reste disponible pour la suite : un jeu dont les `versions`
-ont `download_url` et `download_parts` à `null` s'affiche dans le launcher en
-**« Bientôt disponible »** — visible, décrit et traduit, mais bouton inactif. C'est
-voulu : le catalogue annonce ce qui arrive avant de le livrer.
-
----
-
-## 📋 Contenu d'une archive de jeu
-
-Chaque archive `.7z` contient le jeu prêt à jouer :
-
-```
-HP3/
-├── config/          ← Fichiers .ini copiés vers Mes Documents par le launcher
-│   ├── hppoa.ini   (résolution 1920x1080)
-│   └── User.ini    (FOV 106.26 pour 16:9)
-├── system/          ← Moteur du jeu + correctif d'Accio Launcher
-│   ├── hppoa.exe   (exécutable)
-│   ├── dinput8.dll, dinput8.ini   (la manette)
-│   └── ...
-├── Animations/, maps/, Movies/, music/, sounds/, textures/
-└── ...
-```
-
-La racine de l'archive **ne suit pas forcément l'identifiant du jeu** : `hp7a` est
-livré par les releases `hp7-v…`, dont l'archive `hp7.7z` se déploie dans `HP7/` ;
-`hp7b` vient des releases `hp8-v…` et se déploie dans `HP8/`. C'est le nom historique du
-dossier de jeu qui fait foi, pas l'identifiant du catalogue — d'où l'importance de
-relire `executable` après avoir empaqueté une archive.
-
-Le chemin déclaré dans `executable` est **relatif à la racine de l'archive** et
-validé au parsing par le launcher : pas de `..`, pas de chemin absolu, pas de lettre
-de lecteur. Une entrée qui viole ces règles est rejetée, jeu compris — c'est ce qui
-empêche un catalogue trafiqué de faire lancer n'importe quoi.
+> **Installé** est le `size_mb` déclaré dans le catalogue.
 
 ---
 
@@ -112,52 +62,28 @@ accio-launcher-games/
 │   ├── hp2/  (Game.ini, User.ini, CHANGELOG.md)
 │   ├── hp3/  (réglages graphiques d'origine et de la v1.0, CHANGELOG.md)
 │   └── hp4/ … hp7b/  (d3d9.ini du correctif, CHANGELOG.md)
-└── Releases (onglet GitHub)          ← 80 releases : une par version, plus les bandes-annonces
-    ├── hp1-v1.0 … v1.10   → hp1.7z
-    ├── hp2-v1.0 … v1.10   → hp2.7z
-    ├── hp3-v1.0 … v1.10   → hp3.7z
-    ├── hp4-v1.0 … v1.11   → hp4.7z
-    ├── hp5-v1.0 … v1.12   → hp5.7z.001 … .002   (multi-volumes)
-    ├── hp6-v1.0 … v1.9    → hp6.7z.001 … .002
-    ├── hp7-v1.0 … v1.4    → hp7.7z.001 … .003, .004 depuis la v1.3   (hp7a)
-    ├── hp8-v1.0 … v1.4    → hp8.7z.001 … .004   (hp7b)
-    ├── qwc-v1.0           → qwc.7z   (Coupe du Monde de Quidditch)
-    └── trailers-v1        → hp1_video.mp4 … hp7b_video.mp4   (bandes-annonces)
+├── tables/                 ← Empreintes de chaque version, pour l'import
+└── Releases (onglet GitHub)          ← Bandes-annonces (`trailers-v1`)
 ```
 
 ---
 
 ## 🆕 Comment une mise à jour fonctionne
 
-1. Une nouvelle archive est préparée (ex : correctif ou réglages graphiques mis à jour)
-2. Une release est créée ici avec la nouvelle archive
-3. `games.json` est mis à jour avec la nouvelle version
-4. **Les traductions sont régénérées** (voir ci-dessous)
-5. `catalog_version` est incrémenté — sinon les launchers déjà en cache ignorent le fichier
-6. Au prochain lancement, Accio Launcher détecte la mise à jour
-7. L'utilisateur choisit de mettre à jour ou de rester sur l'ancienne version
-8. Le downgrade est possible si une mise à jour cause un problème
+1. Le correctif est préparé, puis une nouvelle table est ajoutée dans `tables/`
+2. `games.json` est mis à jour avec la nouvelle version et l'empreinte de sa table
+3. **Les traductions sont complétées** (voir ci-dessous)
+4. `catalog_version` est incrémenté — sinon les launchers déjà en cache ignorent le fichier
+5. Au prochain lancement, Accio Launcher détecte la mise à jour et la propose
 
 > ⚠️ **`catalog_version` doit être STRICTEMENT supérieur** à celui en cache pour
 > qu'un launcher relise le fichier. Oublier de l'incrémenter est l'erreur classique :
 > tout semble correct côté dépôt, et rien ne bouge côté utilisateurs.
 
-### 🔐 Empreintes SHA-256 : ne les recopiez pas à la main
+### 🔐 Empreintes SHA-256
 
-Le launcher vérifie chaque archive téléchargée. **Il n'a pas besoin que vous
-saisissiez l'empreinte** : GitHub publie la sienne pour chaque pièce jointe de
-release, et le launcher la récupère automatiquement dans la réponse qu'il reçoit
-déjà pour les compteurs de téléchargement — aucune requête supplémentaire.
-
-Les champs `sha256` et `sha256_parts` du catalogue sont **réservés aux archives
-hébergées ailleurs que sur GitHub**. Une empreinte saisie à la main peut être fausse
-ou oubliée, et une empreinte fausse est pire que pas d'empreinte : elle inspire une
-confiance qu'elle ne mérite pas.
-
-Pour la même raison, soyons clairs sur ce que cette vérification protège : elle
-détecte une **corruption de transport** (téléchargement tronqué, proxy, disque qui
-ment). Elle ne protège pas d'une archive remplacée à la source, puisque c'est GitHub
-qui atteste ce que GitHub stocke.
+Une table n'est jamais réécrite : une nouvelle version a son propre fichier, et `table_sha256`,
+dans `games.json`, le vérifie avant toute utilisation.
 
 ---
 
@@ -184,10 +110,6 @@ Une pièce jointe par jeu, nommée d'après l'**identifiant du catalogue** :
 | HP6 — Prince de Sang-Mêlé | `hp6_video.mp4` |
 | HP7 — Reliques de la Mort, partie 1 | `hp7a_video.mp4` |
 | HP7 — Reliques de la Mort, partie 2 | `hp7b_video.mp4` |
-
-> ⚠️ C'est l'identifiant du **catalogue**, pas celui de l'archive. `hp7b` est
-> livré par la release `hp8-v1.0`, dans une archive `hp8.7z` — mais sa
-> bande-annonce s'appelle bien `hp7b_video.mp4`.
 
 Format : **MP4 (H.264 + AAC)**, c'est ce que lit Qt Multimedia sans codec
 supplémentaire. La vidéo est peinte en fond de fiche, donc pas de sous-titres
@@ -269,7 +191,7 @@ tout le monde, `--bump` pour incrémenter `catalog_version` au passage.
   ajoutez les autres au fur et à mesure, sans republier le launcher.
 - **`size_mb`** sert au libellé du bouton et au garde-fou de taille. Le poids
   réel publié par GitHub le remplace dès qu'il est connu.
-- **Pas de `sha256` à la main**, même règle que les archives (voir plus haut).
+- **Pas de `sha256` à la main** : GitHub publie l'empreinte de chaque pièce jointe, et le launcher la lit.
 - **`url` en https** — une autre valeur est écartée à la lecture.
 
 ### Améliorer une bande-annonce
@@ -349,20 +271,17 @@ reçu le catalogue distant.
 Vous êtes titulaire de droits sur un fichier de ce dépôt ? Ouvrez une
 [issue](https://github.com/ludvdber/accio-launcher-games/issues) en indiquant le fichier concerné : il est
 retiré sous 48 heures, sans discussion. Aucun don ni aucune contrepartie n'est lié à ces
-archives.
+fichiers.
 
 *If you hold rights to a file in this repository, open an [issue](https://github.com/ludvdber/accio-launcher-games/issues)
-naming it: it is removed within 48 hours. No donation or payment is tied to these archives.*
+naming it: it is removed within 48 hours. No donation or payment is tied to these files.*
 
 ## ⚖️ Avertissement légal
 
-Les archives hébergées dans ce dépôt sont destinées aux personnes possédant une copie légale originale des jeux concernés. Ces archives servent de remplacement pratique aux supports physiques (CD-ROM) qui peuvent être endommagés, perdus ou incompatibles avec les systèmes modernes.
-
-Il est de votre entière responsabilité de vous assurer que vous disposez des droits nécessaires pour télécharger et utiliser ces fichiers dans votre juridiction.
+Accio part de votre copie de chaque jeu, et vous devez la posséder légalement. Ce projet
+ne distribue aucun jeu.
 
 Les jeux Harry Potter sont la propriété intellectuelle de Warner Bros. Entertainment Inc. et Electronic Arts Inc. Ce projet n'est ni affilié, ni approuvé, ni sponsorisé par ces entreprises.
-
-Le développeur de ce dépôt ne peut être tenu responsable de l'utilisation qui est faite de ces fichiers par les utilisateurs. En téléchargeant ces fichiers, vous acceptez l'entière responsabilité de leur utilisation.
 
 ---
 
