@@ -78,6 +78,14 @@ jobs:
           fi
       - name: Vérifier le catalogue
         run: python tools/verifier_catalogue.py games.json --launcher launcher --precedent "$RUNNER_TEMP/precedent.json"
+      # Liens internes, chemins et commandes cités : le vérificateur du launcher, une seule copie.
+      - name: Vérifier les documents
+        run: |
+          if [[ -f launcher/tools/verifier_docs.py ]]; then
+            python3 launcher/tools/verifier_docs.py . launcher
+          else
+            echo "::warning::launcher/tools/verifier_docs.py absent : documents non vérifiés"
+          fi
 
   liens:
     runs-on: ubuntu-24.04
