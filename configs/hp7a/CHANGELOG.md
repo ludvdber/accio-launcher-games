@@ -1,5 +1,9 @@
 # Changelog — Harry Potter et les Reliques de la Mort — Partie 1
 
+## v1.6 et v1.5 — décembre 2026
+
+- Voir `games.json` (`versions`, champ `changes`)
+
 ## v1.4 — 2026-12-06
 
 - Réglages d'image dans le launcher : filtrage, lissage, netteté, halo, rayons, couleurs…

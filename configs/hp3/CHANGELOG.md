@@ -1,6 +1,9 @@
 # Changelog — Harry Potter et le Prisonnier d'Azkaban (HP3)
 
-## v1.1 (2025-03-06)
+> Ce fichier s'arrête à la v1.1. Les changements des versions suivantes sont dans `games.json` (`versions`, champ
+> `changes`), et dans le journal des changements du launcher.
+
+## v1.1 (2026-03-06)
 
 ### Réglages graphiques : 2.8.1 → 2.86.5
 - Mise à jour majeure du wrapper graphique
@@ -36,7 +39,7 @@
 - Toutes les textures, maps, animations, sons, static meshes
 
 
-## v1.0 (2025-03-05)
+## v1.0 (2026-03-05)
 
 ### Version initiale
 - Version originale du jeu (source Abandonware France)
