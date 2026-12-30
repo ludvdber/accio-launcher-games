@@ -25,7 +25,8 @@ Ce repo sert de **source de données** pour Accio Launcher :
 
 - **`games.json`** — Le catalogue maître que le launcher télécharge au démarrage pour connaître les jeux pris en charge et leurs versions
 - **`tables/`** — Les empreintes qui permettent de reconnaître votre copie et de savoir ce qu'il faut corriger
-- **`configs/`** — Historique des fichiers .ini et des réglages graphiques par jeu
+- **`configs/`** — Historique des fichiers .ini et des réglages graphiques par jeu ; pour les changements de chaque
+  version, `games.json` fait foi (`versions`, champ `changes`)
 
 Le launcher vérifie automatiquement ce repo au démarrage. Quand une mise à jour est
 publiée ici, tous les launchers la détectent — **sans qu'une nouvelle version du
@@ -47,7 +48,8 @@ launcher soit publiée**. C'est le principe : le catalogue vit sa propre vie.
 | VIII | Reliques de la Mort — Partie 2 | `hp7b` | 2011 | 7,5 Go |
 | — | Harry Potter : Coupe du Monde de Quidditch | `qwc` | 2003 | 861 Mo |
 
-> **Installé** est le `size_mb` déclaré dans le catalogue.
+> **Installé** est la taille du jeu complet : le plus grand `size_mb` de ses versions. Une version qui n'apporte que des
+> correctifs déclare 1 Mo.
 
 ---
 
@@ -56,13 +58,15 @@ launcher soit publiée**. C'est le principe : le catalogue vit sa propre vie.
 ```
 accio-launcher-games/
 ├── games.json              ← Catalogue maître (lu par le launcher)
+├── classement.json         ← Classement du mode course
 ├── README.md
-├── configs/                ← Historique des configs par jeu
+├── configs/                ← Historique des configs par jeu (rien pour Quidditch)
 │   ├── hp1/  (HP.ini, User.ini, CHANGELOG.md)
 │   ├── hp2/  (Game.ini, User.ini, CHANGELOG.md)
 │   ├── hp3/  (réglages graphiques d'origine et de la v1.0, CHANGELOG.md)
 │   └── hp4/ … hp7b/  (d3d9.ini du correctif, CHANGELOG.md)
 ├── tables/                 ← Empreintes de chaque version, pour l'import
+├── tools/                  ← Contrôle du catalogue, lancé par la CI
 └── Releases (onglet GitHub)          ← Bandes-annonces (`trailers-v1`)
 ```
 
@@ -90,15 +94,16 @@ dans `games.json`, le vérifie avant toute utilisation.
 ## 📺 Bandes-annonces
 
 Depuis la **1.0**, les vidéos ne sont **plus embarquées dans l'exécutable**. Deux
-d'entre elles suffisaient à le faire passer de 74 à **160 Mo** ; les huit
-l'auraient mené au-delà de 500 Mo, pour un ornement dont tout le monde ne veut
+d'entre elles suffisaient à le faire passer de 74 à **160 Mo** ; les huit (Quidditch
+n'en a pas) l'auraient mené au-delà de 500 Mo, pour un ornement dont tout le monde ne veut
 pas. Elles sont donc publiées ici, en pièces jointes de release, et le launcher
 les propose au premier lancement (case cochable, poids annoncé) puis dans
 **Paramètres → Son et image**, où l'on peut les ajouter ou les supprimer.
 
 ### Nom des fichiers
 
-Une pièce jointe par jeu, nommée d'après l'**identifiant du catalogue** :
+Une pièce jointe par jeu, nommée d'après l'**identifiant du catalogue**. Quidditch (`qwc`)
+n'a pas encore la sienne :
 
 | Jeu | Fichier à publier |
 |---|---|

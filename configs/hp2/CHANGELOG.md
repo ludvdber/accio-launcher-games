@@ -1,4 +1,7 @@
-# Changelog — Harry Potter et la chambre des secrets
+# Changelog — Harry Potter et la Chambre des Secrets
+
+> Ce fichier s'arrête à la v1.0. Les changements des versions suivantes sont dans `games.json` (`versions`, champ
+> `changes`), et dans le journal des changements du launcher.
 
 ## v1.0 — 2026-03-28
 
