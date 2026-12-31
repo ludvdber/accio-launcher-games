@@ -180,7 +180,8 @@ tout le monde, `--bump` pour incrémenter `catalog_version` au passage.
   "hp1": {
     "version": "1.0",
     "url": "https://github.com/ludvdber/accio-launcher-games/releases/download/trailers-v1/hp1_video.mp4",
-    "size_mb": 82
+    "size_mb": 82,
+    "sha256": "3943ad41…"
   }
 }
 ```
@@ -194,6 +195,7 @@ tout le monde, `--bump` pour incrémenter `catalog_version` au passage.
 - **N'y déclarez que ce qui existe.** Huit entrées dont six répondent 404, ce
   sont six échecs à chaque tentative. Le catalogue se met à jour à distance :
   ajoutez les autres au fur et à mesure, sans republier le launcher.
+- **`sha256`** — l'empreinte publiée par GitHub : un fichier qui n'a pas la sienne est refusé.
 - **`size_mb`** sert au libellé du bouton et au garde-fou de taille. Le poids
   réel publié par GitHub le remplace dès qu'il est connu.
 - **Pas de `sha256` à la main** : GitHub publie l'empreinte de chaque pièce jointe, et le launcher la lit.

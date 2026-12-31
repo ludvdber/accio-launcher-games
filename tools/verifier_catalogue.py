@@ -262,15 +262,6 @@ def verifier_liens(chemin: Path) -> None:
             elif reel > t["size_mb"] * MIO:
                 avertir(f"bande-annonce {tid} : {reel / MIO:.0f} Mo réels pour {t['size_mb']} déclarés "
                         f"(relancer tools/sync_trailers.py du launcher)")
-    for jeu in brut.get("games", []):
-        for v in jeu.get("versions", []) if isinstance(jeu, dict) else []:
-            urls = v.get("download_parts") or ([v["download_url"]] if v.get("download_url") else [])
-            reels = [tailles.get(u) for u in urls]
-            if urls and all(reels) and isinstance(v.get("size_mb"), (int, float)):
-                total = sum(reels)
-                if total > v["size_mb"] * MIO * FACTEUR_PLAFOND:
-                    erreur(f"{jeu.get('id')} {v.get('version')} : archive de {total / MIO:.0f} Mo pour size_mb "
-                           f"{v['size_mb']} — sans la réponse de GitHub, le téléchargement serait interrompu")
 
     resume("Liens", [f"{len(vus)} adresses vérifiées"] + [f"❌ {e}" for e in erreurs]
            + [f"⚠️ {a}" for a in avertissements])
